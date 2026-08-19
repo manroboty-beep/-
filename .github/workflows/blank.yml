@@ -1,0 +1,19 @@
+name: Fetch site with curl
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * *' # يومياً عند 04:00 UTC (اختياري)
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run curl to fetch page
+        run: |
+          mkdir -p output
+          curl -sS -L "https://example.com" -o output/page.html
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: fetched-page
+          path: output/page.html

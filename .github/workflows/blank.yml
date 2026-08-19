@@ -11,7 +11,7 @@ jobs:
       - name: Run curl to fetch page
         run: |
           mkdir -p output
-          curl -sS -L "https://example.com" -o output/page.html
+          curl -sS -L "https://google.com" -o output/page.html
       - name: Upload result
         uses: actions/upload-artifact@v4
         with:
